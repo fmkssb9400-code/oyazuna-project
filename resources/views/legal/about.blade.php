@@ -10,7 +10,6 @@
         <h2>運営者情報</h2>
         <ul>
             <li>サービス名：オヤズナ（oyazuna.com）</li>
-            <li>運営：オヤズナ運営事務局（法人化前の個人運営）</li>
             <li>所在地：東京都新宿区</li>
             <li>連絡先メールアドレス：<a href="mailto:oyazuna.info@gmail.com" class="text-blue-600 hover:underline">oyazuna.info@gmail.com</a></li>
         </ul>
@@ -18,7 +17,7 @@
 
     <section>
         <h2>事業内容</h2>
-        <p>高所ロープ作業をはじめとする高所作業の一括見積もり・比較サイト「オヤズナ」の運営</p>
+        <p>高所ロープ作業をはじめとする高所作業の一括見積もり</p>
     </section>
 
     <section>
