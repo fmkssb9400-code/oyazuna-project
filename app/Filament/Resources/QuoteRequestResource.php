@@ -38,14 +38,31 @@ class QuoteRequestResource extends Resource
                         'invalid' => '無効',
                     ])
                     ->required(),
+                Forms\Components\TextInput::make('company_name')
+                    ->label('会社名・屋号')
+                    ->disabled(),
                 Forms\Components\TextInput::make('name')
-                    ->label('氏名')
+                    ->label('担当者名')
                     ->disabled(),
                 Forms\Components\TextInput::make('email')
                     ->label('メールアドレス')
                     ->disabled(),
                 Forms\Components\TextInput::make('phone')
                     ->label('電話番号')
+                    ->disabled(),
+                Forms\Components\Select::make('prefecture_id')
+                    ->label('都道府県')
+                    ->relationship('prefecture', 'name')
+                    ->disabled(),
+                Forms\Components\TextInput::make('building_name')
+                    ->label('建物名')
+                    ->disabled(),
+                Forms\Components\TextInput::make('floors')
+                    ->label('階数')
+                    ->disabled(),
+                Forms\Components\Select::make('service_category_id')
+                    ->label('作業内容')
+                    ->relationship('serviceCategory', 'label')
                     ->disabled(),
             ]);
     }
@@ -58,8 +75,11 @@ class QuoteRequestResource extends Resource
                     ->label('案件番号')
                     ->searchable()
                     ->sortable(),
+                Tables\Columns\TextColumn::make('company_name')
+                    ->label('会社名')
+                    ->searchable(),
                 Tables\Columns\TextColumn::make('name')
-                    ->label('氏名')
+                    ->label('担当者名')
                     ->searchable(),
                 Tables\Columns\TextColumn::make('email')
                     ->label('メールアドレス')
@@ -68,6 +88,8 @@ class QuoteRequestResource extends Resource
                     ->label('都道府県'),
                 Tables\Columns\TextColumn::make('floors')
                     ->label('階数'),
+                Tables\Columns\TextColumn::make('serviceCategory.label')
+                    ->label('作業内容'),
                 Tables\Columns\BadgeColumn::make('status')
                     ->label('ステータス')
                     ->colors([
@@ -78,7 +100,7 @@ class QuoteRequestResource extends Resource
                     ]),
                 Tables\Columns\TextColumn::make('created_at')
                     ->label('作成日')
-                    ->dateTime()
+                    ->dateTime('Y/m/d H:i', 'Asia/Tokyo')
                     ->sortable(),
             ])
             ->filters([

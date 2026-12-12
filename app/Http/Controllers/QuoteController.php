@@ -182,7 +182,7 @@ class QuoteController extends Controller
             '都道府県: ' . ($quoteRequest->prefecture->name ?? ''),
             '建物名: ' . ($quoteRequest->building_name ?: '未記入'),
             '階数: ' . $quoteRequest->floors,
-            '作業内容: ' . ($quoteRequest->serviceCategory->name ?? ''),
+            '作業内容: ' . ($quoteRequest->serviceCategory->label ?? ''),
             '',
             '■候補企業',
             $candidates ?: '該当なし',
