@@ -1,29 +1,28 @@
 @extends('layouts.app')
 
 @section('title', '会社概要 - オヤズナ')
-@section('description', '高所作業の一括見積もり・比較サイト「オヤズナ」の運営者情報です。所在地、事業内容、連絡先メールアドレスを掲載しています。')
+@section('description', 'オヤズナの会社概要です。所在地、事業内容、連絡先メールアドレスを掲載しています。')
 
 @section('content')
-<x-legal-page title="会社概要" updated="2026年12月12日">
-
-    <section>
-        <h2>運営者情報</h2>
-        <ul>
-            <li>サービス名：オヤズナ（oyazuna.com）</li>
-            <li>所在地：東京都新宿区</li>
-            <li>連絡先メールアドレス：<a href="mailto:oyazuna.info@gmail.com" class="text-blue-600 hover:underline">oyazuna.info@gmail.com</a></li>
-        </ul>
-    </section>
-
-    <section>
-        <h2>事業内容</h2>
-        <p>高所ロープ作業をはじめとする高所作業の一括見積もり</p>
-    </section>
-
-    <section>
-        <h2>お問い合わせ</h2>
-        <p><a href="{{ route('contact.create') }}" class="text-blue-600 hover:underline">お問い合わせフォーム</a>からもご連絡いただけます。</p>
-    </section>
-
-</x-legal-page>
+<div style="max-width: 720px; margin: 0 auto; padding: 40px 16px 64px;">
+    <h1 style="font-size: 22px; font-weight: bold; margin-bottom: 24px;">会社概要</h1>
+    <table style="width: 100%; border-collapse: collapse; background: #fff; font-size: 15px; line-height: 1.8;">
+        <tbody>
+            @foreach ([
+                'サービス名' => 'オヤズナ',
+                '所在地' => '東京都新宿区',
+                '事業内容' => '高所ロープ作業をはじめとする高所作業の一括見積もり',
+            ] as $label => $value)
+                <tr>
+                    <th style="width: 8.5em; text-align: left; vertical-align: top; padding: 14px 12px; border: 1px solid #d1d5db; background: #f3f4f6;">{{ $label }}</th>
+                    <td style="padding: 14px 12px; border: 1px solid #d1d5db;">{{ $value }}</td>
+                </tr>
+            @endforeach
+            <tr>
+                <th style="text-align: left; vertical-align: top; padding: 14px 12px; border: 1px solid #d1d5db; background: #f3f4f6;">メール</th>
+                <td style="padding: 14px 12px; border: 1px solid #d1d5db; word-break: break-all;"><a href="mailto:oyazuna.info@gmail.com" style="text-decoration: underline;">oyazuna.info@gmail.com</a></td>
+            </tr>
+        </tbody>
+    </table>
+</div>
 @endsection
