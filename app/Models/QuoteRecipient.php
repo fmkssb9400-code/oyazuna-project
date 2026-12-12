@@ -7,6 +7,8 @@ use Illuminate\Database\Eloquent\Model;
 class QuoteRecipient extends Model
 {
     protected $fillable = [
+        'quote_request_id',
+        'company_id',
         'region',
         'building_type',
         'floor_range',

@@ -91,10 +91,12 @@ class QuoteController extends Controller
             }
         }
 
-        if (!empty($wishlistCompanies)) {
+        // 空のCollectionは empty() が false になるため count() で判定する
+        if (count($wishlistCompanies) > 0) {
             // Use wishlist companies
             $targetCompanies = $wishlistCompanies;
-            $quoteRequest->update(['type' => 'wishlist']);
+            // type列は enum('bulk','single') のため 'wishlist' は保存できない
+            $quoteRequest->update(['type' => 'bulk']);
         } elseif (!empty($compareIds)) {
             // Use compare companies
             $targetCompanies = Company::published()->whereIn('id', $compareIds)->get();
@@ -113,15 +115,16 @@ class QuoteController extends Controller
                 ->get();
         }
 
-        // Create recipients and send emails
+        // 記録で失敗しても依頼に気づけるよう、先に通知する
+        $this->notifyAdmin($quoteRequest, $targetCompanies);
+
+        // 掲載企業へは自動送信しない。候補を記録して管理者に知らせ、内容を確認してから共有する
         foreach ($targetCompanies as $company) {
-            $recipient = QuoteRecipient::create([
+            QuoteRecipient::create([
                 'quote_request_id' => $quoteRequest->id,
                 'company_id' => $company->id,
                 'delivery_status' => 'queued',
             ]);
-
-            $this->sendQuoteEmail($quoteRequest, $company, $recipient);
         }
 
         // Set rate limit
@@ -146,9 +149,6 @@ class QuoteController extends Controller
             'submitted_at' => now(),
         ]);
 
-        // Update status
-        $quoteRequest->update(['status' => 'sent']);
-
         return redirect()->route('quote.complete')->with('quote_request', $quoteRequest);
     }
 
@@ -159,85 +159,48 @@ class QuoteController extends Controller
         return view('quote.complete', compact('quoteRequest'));
     }
 
-    private function sendQuoteEmail($quoteRequest, $company, $recipient)
+    private function notifyAdmin($quoteRequest, $companies)
     {
+        $adminEmail = EmailSettings::getValue('quote_notification_email');
+        if (!$adminEmail) {
+            \Log::error('Quote notification address is not set', ['quote_request_id' => $quoteRequest->id]);
+            return;
+        }
+
+        $candidates = collect($companies)
+            ->map(fn ($c) => "・{$c->name} " . ($c->email_quote ?: '(メール未登録)'))
+            ->implode("\n");
+
+        $body = implode("\n", [
+            "見積もり依頼を受け付けました。(依頼ID: {$quoteRequest->id})",
+            '掲載企業へは自動送信していません。内容を確認して共有してください。',
+            '',
+            '会社名: ' . $quoteRequest->company_name,
+            '担当者: ' . $quoteRequest->name,
+            'メール: ' . $quoteRequest->email,
+            '電話: ' . ($quoteRequest->phone ?: '未記入'),
+            '都道府県: ' . ($quoteRequest->prefecture->name ?? ''),
+            '建物名: ' . ($quoteRequest->building_name ?: '未記入'),
+            '階数: ' . $quoteRequest->floors,
+            '作業内容: ' . ($quoteRequest->serviceCategory->name ?? ''),
+            '',
+            '■候補企業',
+            $candidates ?: '該当なし',
+        ]);
+
         try {
-            // Get email settings
-            $fromEmail = EmailSettings::getValue('quote_from_email', 'noreply@oyazuna.com');
-            $fromName = EmailSettings::getValue('quote_from_name', 'オヤズナ');
-            $subjectTemplate = EmailSettings::getValue('quote_subject_template', '【オヤズナ】新しい見積もり依頼が届きました');
-            $bodyTemplate = EmailSettings::getValue('quote_email_template', 'デフォルトテンプレート');
-
-            // Prepare template variables
-            $variables = [
-                'company_name' => $company->name,
-                'client_company' => $quoteRequest->company_name ?? '個人',
-                'client_name' => $quoteRequest->name,
-                'client_email' => $quoteRequest->email,
-                'client_phone' => $quoteRequest->phone ?? '未記入',
-                'prefecture' => $quoteRequest->prefecture->name ?? '',
-                'city' => $quoteRequest->city_text ?? '',
-                'building_type' => $quoteRequest->buildingType?->name ?? '未確認(個別に確認予定)',
-                'floors' => $quoteRequest->floors,
-                'glass_area' => match($quoteRequest->glass_area_type) {
-                    'small' => '小規模（～100㎡）',
-                    'medium' => '中規模（100～500㎡）',
-                    'large' => '大規模（500㎡～）',
-                    default => '未確認(個別に確認予定)',
-                },
-                'service_category' => $quoteRequest->serviceCategory->name ?? '',
-                'preferred_timing' => match($quoteRequest->preferred_timing) {
-                    'urgent' => '緊急（1週間以内）',
-                    'this_week' => '今週中',
-                    'this_month' => '今月中',
-                    'undecided' => '未定',
-                    default => '未確認(個別に確認予定)',
-                },
-                'building_name' => $quoteRequest->building_name ?? '未記入',
-                'priorities' => is_array($quoteRequest->priorities) ? implode('、', $quoteRequest->priorities) : '未選択',
-                'note' => $quoteRequest->note ?? '未記入',
-            ];
-
-            // Replace template variables
-            $subject = $subjectTemplate;
-            $body = $bodyTemplate;
-            
-            foreach ($variables as $key => $value) {
-                $body = str_replace("{{{$key}}}", $value, $body);
-            }
-
-            // Send email to company
-            Mail::raw($body, function ($message) use ($company, $fromEmail, $fromName, $subject) {
-                $message->from($fromEmail, $fromName)
-                        ->to($company->email)
-                        ->subject($subject);
+            Mail::raw($body, function ($message) use ($adminEmail, $quoteRequest) {
+                $message->from(
+                    EmailSettings::getValue('quote_from_email', 'noreply@oyazuna.com'),
+                    EmailSettings::getValue('quote_from_name', 'オヤズナ')
+                )
+                    ->replyTo($quoteRequest->email)
+                    ->to($adminEmail)
+                    ->subject('[管理者通知] 新しい見積もり依頼');
             });
-
-            // Send notification to admin
-            $adminEmail = EmailSettings::getValue('quote_notification_email');
-            if ($adminEmail) {
-                $adminBody = "新しい見積もり依頼が " . $company->name . " に送信されました。\n\n" . $body;
-                Mail::raw($adminBody, function ($message) use ($adminEmail, $fromEmail, $fromName, $subject) {
-                    $message->from($fromEmail, $fromName)
-                            ->to($adminEmail)
-                            ->subject("[管理者通知] " . $subject);
-                });
-            }
-
-            $recipient->update([
-                'delivery_status' => 'sent',
-                'sent_at' => now(),
-            ]);
-
         } catch (\Exception $e) {
-            $recipient->update([
-                'delivery_status' => 'failed',
-                'error_message' => $e->getMessage(),
-            ]);
-
-            \Log::error('Quote email failed', [
+            \Log::error('Quote admin notification failed', [
                 'quote_request_id' => $quoteRequest->id,
-                'company_id' => $company->id,
                 'error' => $e->getMessage(),
             ]);
         }

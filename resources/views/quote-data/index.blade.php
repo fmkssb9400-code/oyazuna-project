@@ -158,50 +158,10 @@
                             <h4 class="text-lg font-bold mb-2 text-center">お急ぎの方へ</h4>
                             <p class="text-sm mb-4 text-center">最短で業者をお探しします</p>
                             
-                            <form action="{{ route('quote.store') }}" method="POST" class="space-y-4">
-                                @csrf
-                                <div>
-                                    <input type="text" 
-                                           name="name" 
-                                           placeholder="お名前" 
-                                           required
-                                           class="w-full px-3 py-2 text-gray-700 bg-white border border-gray-300 focus:outline-none focus:ring-2 focus:ring-white focus:border-transparent">
-                                </div>
-                                
-                                <div>
-                                    <input type="tel" 
-                                           name="phone" 
-                                           placeholder="電話番号" 
-                                           required
-                                           class="w-full px-3 py-2 text-gray-700 bg-white border border-gray-300 focus:outline-none focus:ring-2 focus:ring-white focus:border-transparent">
-                                </div>
-                                
-                                <div>
-                                    <select name="service_type" 
-                                            required
-                                            class="w-full px-3 py-2 text-gray-700 bg-white border border-gray-300 focus:outline-none focus:ring-2 focus:ring-white focus:border-transparent">
-                                        <option value="">サービスを選択</option>
-                                        <option value="window_cleaning">窓ガラス清掃</option>
-                                        <option value="building_cleaning">ビル清掃</option>
-                                        <option value="wall_painting">外壁塗装</option>
-                                        <option value="roof_repair">屋根修理</option>
-                                        <option value="sign_installation">看板設置</option>
-                                        <option value="other">その他</option>
-                                    </select>
-                                </div>
-                                
-                                <div>
-                                    <textarea name="message" 
-                                              placeholder="ご要望・詳細（任意）" 
-                                              rows="3"
-                                              class="w-full px-3 py-2 text-gray-700 bg-white border border-gray-300 focus:outline-none focus:ring-2 focus:ring-white focus:border-transparent resize-none"></textarea>
-                                </div>
-                                
-                                <button type="submit" 
-                                        class="glowing-button w-full bg-orange-600 text-white px-4 py-3 font-bold hover:bg-orange-700 transition-colors">
-                                    無料で相談する
-                                </button>
-                            </form>
+                            <a href="{{ route('quote.create') }}"
+                               class="glowing-button block w-full text-center bg-orange-600 text-white px-4 py-3 font-bold hover:bg-orange-700 transition-colors">
+                                無料で見積もりを依頼する
+                            </a>
                         </div>
                     </div>
                     
