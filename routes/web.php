@@ -102,6 +102,7 @@ Route::post('/reviews/{company:slug}', [ReviewController::class, 'store'])->name
 Route::get('/reviews/complete/{company:slug}', [ReviewController::class, 'complete'])->name('reviews.complete');
 
 // Legal / static info routes
+Route::view('/about', 'legal.about')->name('legal.about');
 Route::get('/privacy', [LegalController::class, 'privacy'])->name('legal.privacy');
 Route::get('/terms', [LegalController::class, 'terms'])->name('legal.terms');
 Route::get('/disclaimer', [LegalController::class, 'disclaimer'])->name('legal.disclaimer');
