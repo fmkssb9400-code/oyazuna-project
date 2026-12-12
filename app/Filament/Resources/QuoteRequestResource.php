@@ -22,6 +22,18 @@ class QuoteRequestResource extends Resource
     protected static ?string $modelLabel = '見積依頼';
     protected static ?string $pluralModelLabel = '見積依頼';
 
+    public static function getNavigationBadge(): ?string
+    {
+        $count = static::getModel()::where('status', 'new')->count();
+
+        return $count > 0 ? (string) $count : null;
+    }
+
+    public static function getNavigationBadgeColor(): ?string
+    {
+        return 'danger';
+    }
+
     public static function form(Form $form): Form
     {
         return $form
