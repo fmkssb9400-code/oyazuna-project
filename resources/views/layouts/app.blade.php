@@ -263,7 +263,8 @@
                 <a href="{{ route('companies.index') }}" class="text-blue-950 hover:opacity-80 transition-opacity font-bold text-xl flex items-center h-full">掲載社数<span class="text-[#1d4ed8]" style="font-size: 1.25em;">{{ $companyCount ?? 0 }}</span>社</a>
                 <a href="{{ route('news.index') }}" class="text-blue-950 hover:opacity-80 transition-opacity font-bold text-xl flex items-center h-full">ニュース・記事</a>
                 <a href="{{ route('reviews.index') }}" class="text-blue-950 hover:opacity-80 transition-opacity font-bold text-xl flex items-center h-full">口コミを書く</a>
-                <a href="{{ route('quote-data.create') }}" class="text-blue-950 hover:opacity-80 transition-opacity font-bold text-xl flex items-center h-full">見積もりデータを登録</a>
+                <a href="{{ route('simulator.wall-inspection') }}" class="text-blue-950 hover:opacity-80 transition-opacity font-bold text-xl flex items-center h-full">シミュレーション</a>
+                {{-- 一旦非表示(ページは残す) <a href="{{ route('quote-data.create') }}" class="text-blue-950 hover:opacity-80 transition-opacity font-bold text-xl flex items-center h-full">見積もりデータを登録</a> --}}
             </div>
             
             <!-- 現調依頼するボタン -->
@@ -282,7 +283,8 @@
                 <a href="{{ route('companies.index') }}" class="py-3 text-blue-950 hover:opacity-80 transition-opacity text-sm font-semibold">掲載社数<span class="text-[#1d4ed8]" style="font-size: 1.15em;">{{ $companyCount ?? 0 }}</span>社</a>
                 <a href="{{ route('news.index') }}" class="py-3 text-blue-950 hover:opacity-80 transition-opacity text-sm font-semibold">ニュース・記事</a>
                 <a href="{{ route('reviews.index') }}" class="py-3 text-blue-950 hover:opacity-80 transition-opacity text-sm font-semibold">口コミを書く</a>
-                <a href="{{ route('quote-data.create') }}" class="py-3 text-blue-950 hover:opacity-80 transition-opacity text-sm font-semibold">見積もりデータを登録</a>
+                <a href="{{ route('simulator.wall-inspection') }}" class="py-3 text-blue-950 hover:opacity-80 transition-opacity text-sm font-semibold">シミュレーション</a>
+                {{-- 一旦非表示(ページは残す) <a href="{{ route('quote-data.create') }}" class="py-3 text-blue-950 hover:opacity-80 transition-opacity text-sm font-semibold">見積もりデータを登録</a> --}}
             </div>
         </div>
     </nav>

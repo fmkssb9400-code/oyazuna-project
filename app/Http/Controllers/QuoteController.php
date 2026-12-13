@@ -65,10 +65,12 @@ class QuoteController extends Controller
             'floors' => 'required|integer|min:1',
             'service_category_id' => 'required|exists:service_categories,id',
             'wishlist_companies' => 'nullable|string', // JSON string of selected companies
+            'note' => ['nullable', 'string', 'max:1000', $noUrl], // シミュレーターの内容
         ], [
             'company_name.not_regex' => '会社名にURLは入力できません。',
             'name.not_regex' => 'ご担当者名にURLは入力できません。',
             'building_name.not_regex' => '建物名にURLは入力できません。',
+            'note.not_regex' => '添付内容にURLは入力できません。',
         ]);
 
         // Rate limiting check
@@ -191,6 +193,7 @@ class QuoteController extends Controller
             '建物名: ' . ($quoteRequest->building_name ?: '未記入'),
             '階数: ' . $quoteRequest->floors,
             '作業内容: ' . ($quoteRequest->serviceCategory->label ?? ''),
+            ...($quoteRequest->note ? ['', '■添付内容', $quoteRequest->note] : []),
             '',
             '■候補企業',
             $candidates ?: '該当なし',

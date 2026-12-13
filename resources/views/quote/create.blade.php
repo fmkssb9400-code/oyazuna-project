@@ -41,6 +41,14 @@
             </div>
         @endif
 
+        <!-- シミュレーターから来た場合の添付内容 -->
+        <div id="simulation-box" class="border border-gray-800 bg-gray-50 p-3" @if(!old('note')) hidden @endif>
+            <p class="font-bold text-sm mb-1">この内容を添えて依頼します</p>
+            <pre id="simulation-text" class="text-sm whitespace-pre-wrap font-sans">{{ old('note') }}</pre>
+            <button type="button" id="simulation-remove" class="text-sm underline mt-2">添付しない</button>
+        </div>
+        <input type="hidden" name="note" id="note" value="{{ old('note') }}">
+
         <!-- 法人のみ受付 -->
         <input type="hidden" name="client_kind" value="corp">
 
@@ -180,6 +188,26 @@ document.addEventListener('DOMContentLoaded', function() {
     };
 
     displayWishlistCompanies();
+
+    const simBox = document.getElementById('simulation-box');
+    const noteInput = document.getElementById('note');
+    if (new URLSearchParams(location.search).get('from') === 'simulator' && !noteInput.value) {
+        const sim = JSON.parse(sessionStorage.getItem('simulation') || 'null');
+        if (sim) {
+            noteInput.value = sim.summary;
+            document.getElementById('simulation-text').textContent = sim.summary;
+            simBox.hidden = false;
+            const floors = document.getElementById('floors');
+            const service = document.getElementById('service_category_id');
+            const serviceId = @json($serviceCategories->pluck('id', 'key'))[sim.serviceKey];
+            if (!floors.value) floors.value = sim.floors;
+            if (!service.value && serviceId) service.value = serviceId;
+        }
+    }
+    document.getElementById('simulation-remove').addEventListener('click', function() {
+        noteInput.value = '';
+        simBox.hidden = true;
+    });
 
     document.getElementById('quote-form').addEventListener('submit', function(e) {
         document.getElementById('wishlist_companies_input').value = JSON.stringify(wishlist);

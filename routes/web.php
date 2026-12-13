@@ -56,6 +56,8 @@ Route::delete('/compare/remove/{company}', [CompareController::class, 'remove'])
 Route::get('/compare', [CompareController::class, 'index'])->name('compare.index');
 Route::get('/quote', [QuoteController::class, 'create'])->middleware('form.guard:quote')->name('quote.create');
 Route::post('/quote', [QuoteController::class, 'store'])->middleware(['form.guard:quote', 'throttle:5,10'])->name('quote.store');
+Route::view('/simulator/wall-inspection', 'simulator.wall-inspection')->name('simulator.wall-inspection');
+Route::view('/simulator/window-cleaning', 'simulator.window-cleaning')->name('simulator.window-cleaning');
 Route::get('/quote/complete', [QuoteController::class, 'complete'])->name('quote.complete');
 
 // Quote Data routes

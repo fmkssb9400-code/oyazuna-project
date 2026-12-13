@@ -76,6 +76,11 @@ class QuoteRequestResource extends Resource
                     ->label('作業内容')
                     ->relationship('serviceCategory', 'label')
                     ->disabled(),
+                Forms\Components\Textarea::make('note')
+                    ->label('添付内容（シミュレーター）')
+                    ->rows(8)
+                    ->columnSpanFull()
+                    ->disabled(),
             ]);
     }
 
