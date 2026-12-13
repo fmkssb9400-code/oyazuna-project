@@ -51,17 +51,24 @@ class QuoteController extends Controller
         // nullable化済み: 2026_10_02_084822_make_quote_requests_detail_fields_nullable)。
         // 法人のみ受付(個人は対象外)。client_kindはcorp固定。
         $request->merge(['client_kind' => 'corp']);
+        // 受付メールを入力されたアドレスへ自動送信するため、宛名や本文に使う欄のURLは拒否する(迷惑メールの踏み台対策)
+        $noUrl = 'not_regex:~(https?://|www\.|[a-z0-9-]+\.(com|net|org|info|biz|jp|cn|ru|xyz|top|io)(?![a-z]))~i';
+
         $validated = $request->validate([
             'client_kind' => 'required|in:corp',
-            'company_name' => 'required|string|max:255',
-            'name' => 'required|string|max:255',
+            'company_name' => ['required', 'string', 'max:255', $noUrl],
+            'name' => ['required', 'string', 'max:255', $noUrl],
             'email' => 'required|email|max:255',
             'phone' => ['nullable', 'string', 'max:255', new \App\Rules\JapanesePhone],
             'prefecture_id' => 'required|exists:prefectures,id',
-            'building_name' => 'nullable|string|max:255',
+            'building_name' => ['nullable', 'string', 'max:255', $noUrl],
             'floors' => 'required|integer|min:1',
             'service_category_id' => 'required|exists:service_categories,id',
             'wishlist_companies' => 'nullable|string', // JSON string of selected companies
+        ], [
+            'company_name.not_regex' => '会社名にURLは入力できません。',
+            'name.not_regex' => 'ご担当者名にURLは入力できません。',
+            'building_name.not_regex' => '建物名にURLは入力できません。',
         ]);
 
         // Rate limiting check
@@ -117,6 +124,7 @@ class QuoteController extends Controller
 
         // 記録で失敗しても依頼に気づけるよう、先に通知する
         $this->notifyAdmin($quoteRequest, $targetCompanies);
+        $this->sendReceipt($quoteRequest);
 
         // 掲載企業へは自動送信しない。候補を記録して管理者に知らせ、内容を確認してから共有する
         foreach ($targetCompanies as $company) {
@@ -172,7 +180,7 @@ class QuoteController extends Controller
             ->implode("\n");
 
         $body = implode("\n", [
-            "見積もり依頼を受け付けました。(依頼ID: {$quoteRequest->id})",
+            "見積もり依頼を受け付けました。(依頼ID: {$quoteRequest->id} / 案件番号: {$quoteRequest->public_id})",
             '掲載企業へは自動送信していません。内容を確認して共有してください。',
             '',
             '会社名: ' . $quoteRequest->company_name,
@@ -200,6 +208,56 @@ class QuoteController extends Controller
             });
         } catch (\Exception $e) {
             \Log::error('Quote admin notification failed', [
+                'quote_request_id' => $quoteRequest->id,
+                'error' => $e->getMessage(),
+            ]);
+        }
+    }
+
+    // 依頼した方への受付メール。返信は管理者の通知先に届く
+    private function sendReceipt($quoteRequest)
+    {
+        $oneLine = fn ($v) => trim(preg_replace('/\s+/u', ' ', (string) $v));
+
+        $body = implode("\n", [
+            $oneLine($quoteRequest->company_name),
+            $oneLine($quoteRequest->name) . ' 様',
+            '',
+            'この度はオヤズナから見積もりをご依頼いただき、ありがとうございます。',
+            '以下の内容で受け付けました。',
+            '',
+            '━━━━━━━━━━━━━━',
+            '案件番号: ' . $quoteRequest->public_id,
+            '都道府県: ' . ($quoteRequest->prefecture->name ?? ''),
+            '建物名　: ' . ($oneLine($quoteRequest->building_name) ?: '未記入'),
+            '階数　　: ' . $quoteRequest->floors . '階',
+            '作業内容: ' . ($quoteRequest->serviceCategory->label ?? ''),
+            '━━━━━━━━━━━━━━',
+            '',
+            '対応の体制が整い次第、改めてご連絡いたします。',
+            '今しばらくお待ちください。',
+            '',
+            '内容に誤りがある場合や、お心当たりがない場合は、このメールへご返信ください。',
+            '',
+            'オヤズナ',
+            'https://oyazuna.com',
+        ]);
+
+        try {
+            Mail::raw($body, function ($message) use ($quoteRequest) {
+                $message->from(
+                    EmailSettings::getValue('quote_from_email', 'noreply@oyazuna.com'),
+                    EmailSettings::getValue('quote_from_name', 'オヤズナ')
+                )
+                    ->to($quoteRequest->email)
+                    ->subject("【オヤズナ】お見積もり依頼を受け付けました(案件番号: {$quoteRequest->public_id})");
+
+                if ($replyTo = EmailSettings::getValue('quote_notification_email')) {
+                    $message->replyTo($replyTo);
+                }
+            });
+        } catch (\Exception $e) {
+            \Log::error('Quote receipt mail failed', [
                 'quote_request_id' => $quoteRequest->id,
                 'error' => $e->getMessage(),
             ]);

@@ -23,26 +23,9 @@
         
         <div class="bg-blue-50 border border-blue-200 p-6 mb-8">
             <h2 class="text-xl font-semibold text-blue-800 mb-4">今後の流れ</h2>
-            <div class="text-left max-w-md mx-auto space-y-3">
-                <div class="flex items-center">
-                    <div class="bg-blue-600 text-white rounded-full w-6 h-6 flex items-center justify-center text-sm mr-3">1</div>
-                    <div>各業者へ見積もり依頼を送信</div>
-                </div>
-                <div class="flex items-center">
-                    <div class="bg-blue-600 text-white rounded-full w-6 h-6 flex items-center justify-center text-sm mr-3">2</div>
-                    <div>業者からお客様へ直接連絡</div>
-                </div>
-                <div class="flex items-center">
-                    <div class="bg-blue-600 text-white rounded-full w-6 h-6 flex items-center justify-center text-sm mr-3">3</div>
-                    <div>詳細打ち合わせ・見積もり提示</div>
-                </div>
-                <div class="flex items-center">
-                    <div class="bg-blue-600 text-white rounded-full w-6 h-6 flex items-center justify-center text-sm mr-3">4</div>
-                    <div>業者選定・契約</div>
-                </div>
-            </div>
+            <p class="text-gray-700">対応の体制が整い次第、改めてご連絡いたします。</p>
+            <p class="text-sm text-gray-600 mt-2">ご入力のメールアドレスに受付メールをお送りします。届かない場合は、迷惑メールフォルダもご確認ください。</p>
         </div>
-        
         <div class="bg-yellow-50 border border-yellow-200 p-4 mb-8">
             <h3 class="font-semibold text-yellow-800 mb-2">重要事項</h3>
             <div class="text-sm text-yellow-700 text-left max-w-2xl mx-auto">

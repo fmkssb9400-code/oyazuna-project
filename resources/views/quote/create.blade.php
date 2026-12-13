@@ -5,7 +5,7 @@
 @section('content')
 <div class="max-w-3xl mx-auto px-4 py-6 md:py-8">
     <h1 class="text-2xl md:text-3xl font-bold mb-2">高所ロープ専門業者に現調依頼する</h1>
-    <p class="text-sm text-gray-600 mb-6 md:mb-8">まずは基本情報だけご入力ください。作業の詳細は、業者からのご連絡時に個別に確認させていただきます。</p>
+    <p class="text-sm text-gray-600 mb-6 md:mb-8">まずは基本情報だけご入力ください。作業の詳細は、改めてご連絡する際に確認させていただきます。</p>
 
     <!-- Wishlist Companies Display -->
     <div id="wishlist-companies-section" class="bg-orange-50 border border-orange-200 p-3 md:p-4 mb-6 md:mb-8" style="display: none;">
@@ -16,7 +16,7 @@
         <div class="text-sm text-orange-700 mt-3">
             <p class="mb-1">ご相談内容は一旦オヤズナにて確認させていただきます。</p>
             <p class="mb-1">内容を精査のうえ、適切な専門業者へ共有いたします。</p>
-            <p>その後、業者より直接ご連絡させていただきます。</p>
+            <p>対応の体制が整い次第、改めてご連絡いたします。</p>
         </div>
     </div>
 
@@ -111,7 +111,7 @@
         </div>
 
         <p class="text-xs text-gray-500">
-            ※作業範囲や建物の詳細など、見積もりに必要な情報は送信後に業者から直接ご確認させていただきます。
+            ※作業範囲や建物の詳細など、見積もりに必要な情報は、改めてご連絡する際に確認させていただきます。
         </p>
 
         <div class="text-center">
@@ -121,7 +121,7 @@
         </div>
 
         <div class="text-sm text-gray-600 text-center">
-            <p>※送信後、各業者から直接連絡が来ます。</p>
+            <p>※送信後、対応の体制が整い次第、改めてご連絡いたします。</p>
             <p>※高所作業の安全性・保険・資格については各業者へ直接ご確認ください。</p>
         </div>
     </form>
