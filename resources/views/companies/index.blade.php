@@ -5,6 +5,7 @@
 
 @section('content')
 <div class="min-h-screen bg-blue-50 py-8">
+    <h1 class="sr-only">高所ロープ作業の専門業者一覧</h1>
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
 
@@ -299,7 +300,7 @@
 </div>
 
 <!-- Wishlist Fixed Footer -->
-<div id="wishlist-footer" class="fixed bottom-0 left-0 right-0 bg-white border-t border-gray-200 shadow-2xl transform translate-y-full transition-transform duration-300 z-50" style="display: none;">
+<div id="wishlist-footer" class="fixed bottom-0 left-0 right-0 bg-white border-t border-gray-200 shadow-2xl transform translate-y-full transition-transform duration-300 z-50" style="display: none; z-index: 60;">
     <div class="bg-gradient-to-r from-orange-50 to-red-50 border-t-4 border-orange-500">
         <div class="max-w-7xl mx-auto px-3 py-4 sm:px-6 sm:py-5">
             <div class="flex flex-col sm:flex-row items-center gap-3 sm:gap-4 sm:justify-between">
@@ -404,7 +405,7 @@ document.addEventListener('DOMContentLoaded', function() {
     // Handle search button click
     searchButton.addEventListener('click', function() {
         const prefecture = getCurrentPrefecture();
-        updateCompanies(currentSort, prefecture, selectedServices);
+        updateCompanies(currentSort, prefecture, selectedServices, currentSearch);
     });
 
     // Handle service option clicks (multiple selection)
@@ -490,21 +491,15 @@ document.addEventListener('DOMContentLoaded', function() {
         document.querySelectorAll('.wishlist-toggle').forEach(toggle => {
             const companyId = parseInt(toggle.dataset.companyId);
             const checkbox = toggle.querySelector('.wishlist-checkbox');
-            const checkmark = toggle.querySelector('.checkmark');
             const icon = toggle.querySelector('.wishlist-icon');
+            const filled = toggle.querySelector('.wishlist-icon-filled');
             
             const isInWishlist = wishlist.some(item => item.id === companyId);
             
-            checkbox.checked = isInWishlist;
-            if (isInWishlist) {
-                checkmark.classList.remove('hidden');
-                icon.classList.add('bg-green-50', 'border-green-500');
-                icon.classList.remove('border-gray-400');
-            } else {
-                checkmark.classList.add('hidden');
-                icon.classList.remove('bg-green-50', 'border-green-500');
-                icon.classList.add('border-gray-400');
-            }
+            if (checkbox) checkbox.checked = isInWishlist;
+            // 追加済みは塗りつぶしアイコンに切り替える
+            if (icon) icon.classList.toggle('hidden', isInWishlist);
+            if (filled) filled.classList.toggle('hidden', !isInWishlist);
         });
     }
 

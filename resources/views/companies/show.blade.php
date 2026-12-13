@@ -471,7 +471,7 @@
 </div>
 
 <!-- Wishlist Fixed Footer -->
-<div id="wishlist-footer" class="fixed bottom-0 left-0 right-0 bg-white border-t border-gray-200 shadow-2xl transform translate-y-full transition-transform duration-300 z-50" style="display: none;">
+<div id="wishlist-footer" class="fixed bottom-0 left-0 right-0 bg-white border-t border-gray-200 shadow-2xl transform translate-y-full transition-transform duration-300 z-50" style="display: none; z-index: 60;">
     <div class="bg-gradient-to-r from-orange-50 to-red-50 border-t-4 border-orange-500">
         <div class="max-w-7xl mx-auto px-3 py-4 sm:px-6 sm:py-5">
             <div class="flex flex-col sm:flex-row items-center gap-3 sm:gap-4 sm:justify-between">
@@ -602,9 +602,9 @@ function updateWishlistFooter() {
     if (wishlist.length > 0) {
         countElement.textContent = wishlist.length;
         footer.style.display = 'block';
-        footer.style.transform = 'translateY(0)';
+        footer.classList.remove('translate-y-full'); // Tailwind v4はtranslateプロパティを使うためクラスを外す
     } else {
-        footer.style.transform = 'translateY(100%)';
+        footer.classList.add('translate-y-full');
         setTimeout(() => {
             footer.style.display = 'none';
         }, 300);

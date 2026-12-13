@@ -78,7 +78,7 @@ return [
     |
     */
 
-    'locale' => env('APP_LOCALE', 'en'),
+    'locale' => 'ja', // 入力エラーを日本語で表示する(lang/ja)
 
     'fallback_locale' => env('APP_FALLBACK_LOCALE', 'en'),
 

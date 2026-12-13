@@ -88,7 +88,7 @@
     const error = document.getElementById('error');
     const quoteUrl = @json(route('quote.create'));
     const val = (name) => form.querySelector(`input[name="${name}"]:checked`)?.value;
-    const num = (id) => Number(document.getElementById(id).value) || 0;
+    const num = (id) => Math.max(0, Number(document.getElementById(id).value) || 0);
     const man = (yen) => Math.round(yen / 10000).toLocaleString() + '万円';
 
     const LABEL = {

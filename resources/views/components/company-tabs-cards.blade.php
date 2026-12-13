@@ -5,9 +5,9 @@
     <!-- 条件から探すセクション -->
     <section id="ranking-section" style="margin-bottom: 100px;">
       <div class="ranking-header-container flex items-center justify-center mb-8">
-        <h1 class="heading-6 text-xl md:text-2xl font-bold">
+        <h2 class="heading-6 text-xl md:text-2xl font-bold">
           条件から探す
-        </h1>
+        </h2>
       </div>
 
       <!-- 条件カード -->
@@ -731,7 +731,7 @@ document.addEventListener('DOMContentLoaded', function() {
         performSearch();
     });
     
-    keywordSearchButton.addEventListener('click', function() {
+    keywordSearchButton?.addEventListener('click', function() {
         performSearch();
     });
     
