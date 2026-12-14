@@ -13,6 +13,7 @@ class Article extends Model
     protected $fillable = [
         'title',
         'slug',
+        'excerpt',
         'tags',
         'company_id',
         'guide_type',
