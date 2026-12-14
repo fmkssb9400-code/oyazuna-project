@@ -328,6 +328,15 @@
 
 
                     <!-- Article Content -->
+                    @php
+                        // 題名の語から依頼内容を選ぶ（上から順に判定）
+                        $__ctaService = null;
+                        foreach ([7 => '雨漏り', 6 => '看板', 5 => '鳩|ハト|鳥害|鳥獣', 1 => '窓ガラス|窓清掃|ガラスクリーニング', 2 => '12条|外壁調査|打診', 3 => '補修|タイル|ひび割れ|爆裂|シーリング|笠木', 4 => '塗装'] as $__id => $__re) {
+                            if (preg_match("/{$__re}/u", $article->title)) { $__ctaService = $__id; break; }
+                        }
+                    @endphp
+                    <x-quote-cta :service="$__ctaService" />
+
                     <div class="article-content article-content-{{ $article->id }}">
                         {!! \App\Support\ContentShortcode::render($article->rendered_content) !!}
                     </div>

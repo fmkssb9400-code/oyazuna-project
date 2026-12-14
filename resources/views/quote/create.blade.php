@@ -112,7 +112,7 @@
                 <select name="service_category_id" id="service_category_id" required class="w-full border border-gray-800 px-3 py-3 focus:outline-none focus:ring-2 focus:ring-orange-500 bg-white">
                     <option value="">選択する</option>
                     @foreach($serviceCategories as $serviceCategory)
-                        <option value="{{ $serviceCategory->id }}" {{ old('service_category_id') == $serviceCategory->id ? 'selected' : '' }}>{{ $serviceCategory->label }}</option>
+                        <option value="{{ $serviceCategory->id }}" {{ old('service_category_id', request('service')) == $serviceCategory->id ? 'selected' : '' }}>{{ $serviceCategory->label }}</option>
                     @endforeach
                 </select>
             </div>

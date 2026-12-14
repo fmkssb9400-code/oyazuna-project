@@ -143,6 +143,18 @@
                     </style>
                 @endif
 
+                @php
+                    $__ctaService = [
+                        'window-cleaning-price-guide' => 1,
+                        'exterior-inspection-price-guide' => 2,
+                        'wall-repair-price-guide' => 3,
+                        'exterior-wall-painting-price-guide' => 4,
+                        'bird-control-price-guide' => 5,
+                        'signboard-price-guide' => 6,
+                    ][$page->page_type ?? ''] ?? null;
+                @endphp
+                <x-quote-cta :service="$__ctaService" />
+
                 <!-- Article Content -->
                 <div class="prose prose-lg max-w-none article-content article-content-{{ $page->id ?? 'default' }} page-content page-content-{{ $page->id ?? 'default' }} overflow-hidden">
                     @if($page)
@@ -239,8 +251,8 @@
         <!-- 相場を見たあとの見積もり導線 -->
         <div class="mt-8 bg-blue-50 border border-blue-200 p-5 md:p-8 text-center">
             <p class="text-lg md:text-xl font-bold text-gray-900 mb-2">この相場で、自社の物件の見積もりを取りませんか？</p>
-            <p class="text-sm md:text-base text-gray-600 mb-5">建物名・階数・作業内容など9項目の入力だけ。専門業者へ共有し、業者から直接ご連絡します（無料・法人のみ）。</p>
-            <a href="{{ route('quote.create') }}" class="inline-flex items-center justify-center bg-blue-600 hover:bg-blue-700 transition-colors text-white font-bold text-base md:text-lg px-8 md:px-12 py-3 md:py-4 shadow">
+            <p class="text-sm md:text-base text-gray-600 mb-5">建物名・階数・作業内容など9項目の入力だけです（無料・法人のみ）。</p>
+            <a href="{{ route('quote.create', $__ctaService ? ['service' => $__ctaService] : []) }}" class="inline-flex items-center justify-center bg-blue-600 hover:bg-blue-700 transition-colors text-white font-bold text-base md:text-lg px-8 md:px-12 py-3 md:py-4 shadow">
                 無料で見積もりを依頼する
             </a>
         </div>
