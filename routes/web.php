@@ -61,10 +61,13 @@ Route::view('/simulator/window-cleaning', 'simulator.window-cleaning')->name('si
 Route::get('/quote/complete', [QuoteController::class, 'complete'])->name('quote.complete');
 
 // Quote Data routes
-Route::get('/quote-data', [QuoteDataController::class, 'index'])->name('quote-data.index');
-Route::get('/quote-data/create', [QuoteDataController::class, 'create'])->name('quote-data.create');
-Route::post('/quote-data', [QuoteDataController::class, 'store'])->name('quote-data.store');
-Route::get('/quote-data/complete', [QuoteDataController::class, 'complete'])->name('quote-data.complete');
+// データが0件のため検索結果に出さない(データが集まったら外す)
+Route::middleware(\App\Http\Middleware\NoIndex::class)->group(function () {
+    Route::get('/quote-data', [QuoteDataController::class, 'index'])->name('quote-data.index');
+    Route::get('/quote-data/create', [QuoteDataController::class, 'create'])->name('quote-data.create');
+    Route::post('/quote-data', [QuoteDataController::class, 'store'])->name('quote-data.store');
+    Route::get('/quote-data/complete', [QuoteDataController::class, 'complete'])->name('quote-data.complete');
+});
 
 // Contact routes
 Route::get('/contact', [ContactController::class, 'create'])->middleware('form.guard:contact')->name('contact.create');
