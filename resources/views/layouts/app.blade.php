@@ -268,13 +268,13 @@
                 {{-- 一旦非表示(ページは残す) <a href="{{ route('quote-data.create') }}" class="text-blue-950 hover:opacity-80 transition-opacity font-bold text-sm lg:text-base xl:text-xl flex items-center h-full">見積もりデータを登録</a> --}}
             </div>
             
-            <!-- 現調依頼するボタン -->
+            <!-- 見積もり依頼するボタン -->
             <a href="{{ route('quote.create') }}" class="flex items-center justify-center gap-2 bg-blue-600 hover:bg-blue-700 transition-colors text-white font-bold text-sm lg:text-base xl:text-lg px-3 xl:px-10 whitespace-nowrap h-full glowing-button">
                 <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
                     <path d="M16.862 4.487l1.687-1.688a1.875 1.875 0 112.652 2.652L10.582 16.07a4.5 4.5 0 01-1.897 1.13L6 18l.8-2.685a4.5 4.5 0 011.13-1.897l8.932-8.931zm0 0L19.5 7.125" />
                     <path d="M18 14v4.75A2.25 2.25 0 0115.75 21H5.25A2.25 2.25 0 013 18.75V8.25A2.25 2.25 0 015.25 6H10" />
                 </svg>
-                無料で現調依頼する
+                無料で見積もり
             </a>
         </div>
 
@@ -341,7 +341,7 @@
     })();
     </script>
 
-    {{-- ヘッダー下のボタンセクション - 現調依頼するボタンはPC・スマホともヘッダー内に移動したため不要に。
+    {{-- ヘッダー下のボタンセクション - 見積もり依頼するボタンはPC・スマホともヘッダー内に移動したため不要に。
     見積もりデータを見るボタンは遷移先エラーのため非表示のまま。
     <div class="bg-white shadow-sm border-b">
         <div class="w-full">
@@ -459,7 +459,7 @@
         </div>
     </footer>
 
-    <!-- スマホ版：画面下部固定の現調依頼CTA（黒帯の中に青ボタンが浮く形） -->
+    <!-- スマホ版：画面下部固定の見積もり依頼CTA（黒帯の中に青ボタンが浮く形） -->
     <div class="lg:hidden fixed bottom-0 inset-x-0 z-50 flex justify-center bg-black/50 px-3 py-2" style="position: fixed !important;">
         <a
             href="{{ route('quote.create') }}"
@@ -469,7 +469,7 @@
                 <path d="M16.862 4.487l1.687-1.688a1.875 1.875 0 112.652 2.652L10.582 16.07a4.5 4.5 0 01-1.897 1.13L6 18l.8-2.685a4.5 4.5 0 011.13-1.897l8.932-8.931zm0 0L19.5 7.125" />
                 <path d="M18 14v4.75A2.25 2.25 0 0115.75 21H5.25A2.25 2.25 0 013 18.75V8.25A2.25 2.25 0 015.25 6H10" />
             </svg>
-            無料で現調依頼する
+            無料で見積もり依頼
         </a>
     </div>
 

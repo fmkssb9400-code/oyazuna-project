@@ -1183,7 +1183,7 @@ function generateTableOfContents() {
     }
 }
 </script>
-<!-- PC版：画面下部固定の現調依頼CTA（ホームと同デザイン。少しスクロールしたら表示） -->
+<!-- PC版：画面下部固定の見積もり依頼CTA（ホームと同デザイン。少しスクロールしたら表示） -->
 <div id="article-fixed-cta" class="hidden md:flex fixed bottom-0 inset-x-0 z-40 justify-center bg-black/50 px-3 py-4 transform translate-y-full transition-transform duration-300">
     <a href="{{ route('quote.create') }}"
        class="inline-flex items-center justify-center gap-3 bg-blue-600 hover:bg-blue-700 transition-colors text-white font-bold text-xl px-12 py-4 shadow-lg">
@@ -1191,7 +1191,7 @@ function generateTableOfContents() {
             <path d="M16.862 4.487l1.687-1.688a1.875 1.875 0 112.652 2.652L10.582 16.07a4.5 4.5 0 01-1.897 1.13L6 18l.8-2.685a4.5 4.5 0 011.13-1.897l8.932-8.931zm0 0L19.5 7.125" />
             <path d="M18 14v4.75A2.25 2.25 0 0115.75 21H5.25A2.25 2.25 0 013 18.75V8.25A2.25 2.25 0 015.25 6H10" />
         </svg>
-        かんたん入力で現調依頼
+        かんたん入力で見積もり依頼
     </a>
 </div>
 

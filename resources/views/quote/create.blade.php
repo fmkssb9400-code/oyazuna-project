@@ -1,10 +1,10 @@
 @extends('layouts.app')
 
-@section('title', '高所ロープ専門業者に現調依頼する - オヤズナ | 高所ロープ作業の見積もり・相場データベース【高所の窓ガラス清掃・外壁塗装・外壁補修など】')
+@section('title', '高所ロープ専門業者に見積もり依頼する - オヤズナ | 高所ロープ作業の見積もり・相場データベース【高所の窓ガラス清掃・外壁塗装・外壁補修など】')
 
 @section('content')
 <div class="max-w-3xl mx-auto px-4 py-6 md:py-8">
-    <h1 class="text-2xl md:text-3xl font-bold mb-2">高所ロープ専門業者に現調依頼する</h1>
+    <h1 class="text-2xl md:text-3xl font-bold mb-2"><span class="inline-block">高所ロープ専門業者に</span><span class="inline-block">見積もり依頼する</span></h1>
     <p class="text-sm text-gray-600 mb-6 md:mb-8">まずは基本情報だけご入力ください。作業の詳細は、改めてご連絡する際に確認させていただきます。</p>
 
     <!-- Wishlist Companies Display -->
