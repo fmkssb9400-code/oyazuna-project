@@ -219,7 +219,7 @@
 <body class="bg-blue-50">
     <nav class="sticky top-0 z-50 shadow-sm border-b overflow-visible bg-white">
         <!-- スマホ版ヘッダー：ロゴ（左）＋ハンバーガーメニュー（右） -->
-        <div class="md:hidden flex items-center justify-between gap-2 py-2 px-4 border-b bg-white">
+        <div class="lg:hidden flex items-center justify-between gap-2 py-2 px-4 border-b bg-white">
             <a href="{{ url('/') }}" class="shrink-0 flex items-center">
                 <img
                     src="{{ asset('オヤズナ (1).png') }}"
@@ -228,6 +228,7 @@
                     style="height: 53px !important; max-height: 53px !important; width: auto !important;"
                 />
             </a>
+            <div class="text-sm ml-auto">@include('components.region-selector', ['panelClass' => 'fixed right-2 top-[72px] w-64'])</div>
             <button
                 type="button"
                 onclick="document.getElementById('mobile-menu-panel').classList.toggle('hidden'); document.getElementById('mobile-menu-icon-open').classList.toggle('hidden'); document.getElementById('mobile-menu-icon-close').classList.toggle('hidden');"
@@ -245,9 +246,9 @@
         </div>
 
         <!-- PC版ナビゲーション -->
-        <div class="hidden md:flex h-20 overflow-visible w-full">
+        <div class="hidden lg:flex h-20 overflow-visible w-full">
             <!-- ロゴ部分 -->
-            <div class="flex items-center overflow-visible" style="padding-left: 80px;">
+            <div class="flex items-center overflow-visible pl-3 xl:pl-20">
                 <a href="{{ url('/') }}" class="nav-logo flex items-center gap-2">
                     <img
                         src="{{ asset('オヤズナ (1).png') }}"
@@ -259,16 +260,16 @@
             </div>
 
             <!-- 中央のナビゲーションメニュー -->
-            <div class="flex items-center flex-1 justify-center space-x-6 h-20">
-                <a href="{{ route('companies.index') }}" class="text-blue-950 hover:opacity-80 transition-opacity font-bold text-xl flex items-center h-full">掲載社数<span class="text-[#1d4ed8]" style="font-size: 1.25em;">{{ $companyCount ?? 0 }}</span>社</a>
-                <a href="{{ route('news.index') }}" class="text-blue-950 hover:opacity-80 transition-opacity font-bold text-xl flex items-center h-full">ニュース・記事</a>
-                <a href="{{ route('reviews.index') }}" class="text-blue-950 hover:opacity-80 transition-opacity font-bold text-xl flex items-center h-full">口コミを書く</a>
-                <a href="{{ route('simulator.wall-inspection') }}" class="text-blue-950 hover:opacity-80 transition-opacity font-bold text-xl flex items-center h-full">シミュレーション</a>
-                {{-- 一旦非表示(ページは残す) <a href="{{ route('quote-data.create') }}" class="text-blue-950 hover:opacity-80 transition-opacity font-bold text-xl flex items-center h-full">見積もりデータを登録</a> --}}
+            <div class="flex items-center flex-1 justify-center space-x-3 xl:space-x-6 h-20 whitespace-nowrap">
+                <div class="flex items-center h-full text-sm lg:text-base xl:text-xl">@include('components.region-selector', ['panelClass' => 'absolute top-full left-0 mt-2 w-64'])</div>
+                <a href="{{ route('news.index') }}" class="text-blue-950 hover:opacity-80 transition-opacity font-bold text-sm lg:text-base xl:text-xl flex items-center h-full">ニュース・記事</a>
+                <a href="{{ route('reviews.index') }}" class="text-blue-950 hover:opacity-80 transition-opacity font-bold text-sm lg:text-base xl:text-xl flex items-center h-full">口コミを書く</a>
+                <a href="{{ route('simulator.wall-inspection') }}" class="text-blue-950 hover:opacity-80 transition-opacity font-bold text-sm lg:text-base xl:text-xl flex items-center h-full">シミュレーション</a>
+                {{-- 一旦非表示(ページは残す) <a href="{{ route('quote-data.create') }}" class="text-blue-950 hover:opacity-80 transition-opacity font-bold text-sm lg:text-base xl:text-xl flex items-center h-full">見積もりデータを登録</a> --}}
             </div>
             
             <!-- 現調依頼するボタン -->
-            <a href="{{ route('quote.create') }}" class="flex items-center justify-center gap-2 bg-blue-600 hover:bg-blue-700 transition-colors text-white font-bold text-lg px-10 h-full glowing-button">
+            <a href="{{ route('quote.create') }}" class="flex items-center justify-center gap-2 bg-blue-600 hover:bg-blue-700 transition-colors text-white font-bold text-sm lg:text-base xl:text-lg px-3 xl:px-10 whitespace-nowrap h-full glowing-button">
                 <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
                     <path d="M16.862 4.487l1.687-1.688a1.875 1.875 0 112.652 2.652L10.582 16.07a4.5 4.5 0 01-1.897 1.13L6 18l.8-2.685a4.5 4.5 0 011.13-1.897l8.932-8.931zm0 0L19.5 7.125" />
                     <path d="M18 14v4.75A2.25 2.25 0 0115.75 21H5.25A2.25 2.25 0 013 18.75V8.25A2.25 2.25 0 015.25 6H10" />
@@ -278,9 +279,8 @@
         </div>
 
         <!-- スマホ版：ハンバーガーメニューの開閉パネル -->
-        <div id="mobile-menu-panel" class="hidden md:hidden border-b bg-white">
+        <div id="mobile-menu-panel" class="hidden lg:hidden border-b bg-white">
             <div class="flex flex-col divide-y divide-gray-100 px-4">
-                <a href="{{ route('companies.index') }}" class="py-3 text-blue-950 hover:opacity-80 transition-opacity text-sm font-semibold">掲載社数<span class="text-[#1d4ed8]" style="font-size: 1.15em;">{{ $companyCount ?? 0 }}</span>社</a>
                 <a href="{{ route('news.index') }}" class="py-3 text-blue-950 hover:opacity-80 transition-opacity text-sm font-semibold">ニュース・記事</a>
                 <a href="{{ route('reviews.index') }}" class="py-3 text-blue-950 hover:opacity-80 transition-opacity text-sm font-semibold">口コミを書く</a>
                 <a href="{{ route('simulator.wall-inspection') }}" class="py-3 text-blue-950 hover:opacity-80 transition-opacity text-sm font-semibold">シミュレーション</a>
@@ -288,6 +288,58 @@
             </div>
         </div>
     </nav>
+
+    <script>
+    (function () {
+        const KEY = 'oyazunaRegion';
+        const selectors = document.querySelectorAll('[data-region-selector]');
+
+        function apply(option) {
+            selectors.forEach(function (root) {
+                root.querySelector('[data-region-name]').textContent = option.dataset.name;
+                root.querySelector('[data-region-count]').textContent = option.dataset.count;
+                root.querySelector('[data-region-link]').href = option.href;
+            });
+        }
+
+        function close() {
+            selectors.forEach(function (root) {
+                root.querySelector('[data-region-panel]').classList.add('hidden');
+                root.querySelector('[data-region-toggle]').setAttribute('aria-expanded', 'false');
+            });
+        }
+
+        let saved = null;
+        try { saved = localStorage.getItem(KEY); } catch (e) {}
+        const savedOption = saved && document.querySelector('[data-region-option="' + CSS.escape(saved) + '"]');
+        if (savedOption) apply(savedOption);
+
+        document.addEventListener('click', function (event) {
+            const toggle = event.target.closest('[data-region-toggle]');
+            const option = event.target.closest('[data-region-option]');
+
+            if (toggle) {
+                const panel = toggle.parentElement.querySelector('[data-region-panel]');
+                const opening = panel.classList.contains('hidden');
+                close();
+                panel.classList.toggle('hidden', !opening);
+                toggle.setAttribute('aria-expanded', String(opening));
+            } else if (option) {
+                // 通常クリックは表示の切り替えだけ(別タブで開く操作はそのまま)
+                if (!event.metaKey && !event.ctrlKey && !event.shiftKey) event.preventDefault();
+                apply(option);
+                try { localStorage.setItem(KEY, option.dataset.regionOption); } catch (e) {}
+                close();
+            } else if (!event.target.closest('[data-region-panel]')) {
+                close();
+            }
+        });
+
+        document.addEventListener('keydown', function (event) {
+            if (event.key === 'Escape') close();
+        });
+    })();
+    </script>
 
     {{-- ヘッダー下のボタンセクション - 現調依頼するボタンはPC・スマホともヘッダー内に移動したため不要に。
     見積もりデータを見るボタンは遷移先エラーのため非表示のまま。
@@ -302,11 +354,11 @@
     </div>
     --}}
 
-    <main class="pb-16 md:pb-0">
+    <main class="pb-16 lg:pb-0">
         @yield('content')
     </main>
 
-    <footer class="mt-20 pb-16 md:pb-0" style="background-color: #2563eb; color: white;">
+    <footer class="mt-20 pb-16 lg:pb-0" style="background-color: #2563eb; color: white;">
         <div class="max-w-7xl mx-auto px-4 py-12">
             <!-- フッター項目 -->
             <div class="grid grid-cols-1 md:grid-cols-5 gap-8 mb-8">
@@ -408,7 +460,7 @@
     </footer>
 
     <!-- スマホ版：画面下部固定の現調依頼CTA（黒帯の中に青ボタンが浮く形） -->
-    <div class="md:hidden fixed bottom-0 inset-x-0 z-50 flex justify-center bg-black/50 px-3 py-2" style="position: fixed !important;">
+    <div class="lg:hidden fixed bottom-0 inset-x-0 z-50 flex justify-center bg-black/50 px-3 py-2" style="position: fixed !important;">
         <a
             href="{{ route('quote.create') }}"
             class="inline-flex items-center justify-center gap-2 bg-blue-600 hover:bg-blue-700 transition-colors text-white font-bold text-base px-6 py-2 glowing-button"

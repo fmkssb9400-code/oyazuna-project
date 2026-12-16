@@ -4,7 +4,7 @@ namespace App\Providers;
 
 use Illuminate\Support\ServiceProvider;
 use Illuminate\Support\Facades\View;
-use App\Models\Company;
+use App\Support\RegionCounts;
 
 class ViewComposerServiceProvider extends ServiceProvider
 {
@@ -21,10 +21,9 @@ class ViewComposerServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
-        // ヘッダーに会社数を表示するためのView Composer
+        // ヘッダーの地域セレクターに都道府県ごとの会社数を渡すView Composer
         View::composer('layouts.app', function ($view) {
-            $companyCount = Company::count();
-            $view->with('companyCount', $companyCount);
+            $view->with('regionCounts', RegionCounts::all());
         });
     }
 }
