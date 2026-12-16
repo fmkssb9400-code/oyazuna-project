@@ -28,7 +28,6 @@
                     <li><a href="{{ route('companies.index') }}" class="text-blue-600 hover:underline">専門業者一覧（全カテゴリ）</a></li>
                     <li><a href="{{ route('news.index') }}" class="text-blue-600 hover:underline">ニュース・記事</a></li>
                     <li><a href="{{ route('reviews.index') }}" class="text-blue-600 hover:underline">口コミを書く</a></li>
-                    <li><a href="{{ route('quote-data.create') }}" class="text-blue-600 hover:underline">見積もりデータを登録</a></li>
                     <li><a href="{{ route('quote.create') }}" class="text-blue-600 hover:underline">お見積もり相談</a></li>
                     <li><a href="{{ route('contact.create') }}" class="text-blue-600 hover:underline">お問い合わせ</a></li>
                     <li><a href="{{ route('partner.create') }}" class="text-blue-600 hover:underline">提携に関するご相談</a></li>

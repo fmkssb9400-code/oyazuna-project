@@ -1,5 +1,7 @@
 @extends('layouts.app')
 
+@section('robots', 'noindex, follow')
+
 @section('title', '見積もりデータ投稿完了 - オヤズナ | 高所ロープ作業の見積もり・相場データベース')
 
 @section('content')
