@@ -41,6 +41,7 @@ class CompareController extends Controller
 
         $companies = Company::with(['prefectures', 'serviceMethods', 'buildingTypes', 'serviceCategories'])
             ->whereIn('id', $compareIds)
+            ->published()
             ->get();
 
         return view('compare.index', compact('companies'));

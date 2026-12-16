@@ -106,6 +106,9 @@ class CompanyController extends Controller
 
     public function show(Company $company, AreaController $area, HubController $hub, AreaHubController $areaHub)
     {
+        // 非公開の会社は直接URLでも表示しない
+        abort_if($company->published_at === null, 404);
+
         $company->load(['prefectures', 'serviceMethods', 'buildingTypes', 'serviceCategories', 'assets'])
             ->loadCount('reviews')
             ->loadAvg('reviews as average_rating', 'total_score');
@@ -140,6 +143,9 @@ class CompanyController extends Controller
 
     public function reviews(Request $request, Company $company)
     {
+        // 非公開の会社は直接URLでも表示しない
+        abort_if($company->published_at === null, 404);
+
         $sort = $request->get('sort', 'newest');
         
         $reviewsQuery = $company->reviews()->published();
