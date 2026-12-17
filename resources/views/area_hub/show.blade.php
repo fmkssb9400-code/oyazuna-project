@@ -86,6 +86,28 @@
         ->where('hub_slug', $hubSlug)
         ->first();
 
+    // 読みやすいレイアウト: 記事欄を先に出し、業者一覧は記事の下に置く。
+    // 上部のページ内リンクは、本文の見出しから費用・比較・注意点に当たるものだけを自動で作る。
+    // 新レイアウトを適用するページ。効果を見ながら1ページずつ広げる。
+    $compact = in_array($comboKey, ['tokyo_wall-repair'], true);
+    $hubBody = ($areaHubContent && $areaHubContent->content) ? $areaHubContent->content_without_faq : null;
+    $jumps = [];
+    if ($hubBody) {
+        $jumpRules = ['price' => ['/費用|相場|料金/u', '費用の目安'], 'compare' => ['/比較|業者選び|選び方|相見積/u', '比較のポイント'], 'caution' => ['/要注意|サイン|リスク|違反/u', '注意点']];
+        $n = 0;
+        $hubBody = preg_replace_callback('/<h2([^>]*)>(.*?)<\/h2>/su', function ($mm) use (&$jumps, $jumpRules, &$n) {
+            $text = trim(strip_tags($mm[2]));
+            foreach ($jumpRules as $id => [$re, $label]) {
+                if (!isset($jumps[$id]) && preg_match($re, $text)) {
+                    $jumps[$id] = $label;
+                    return '<h2 id="' . $id . '" style="scroll-margin-top:6rem"' . $mm[1] . '>' . $mm[2] . '</h2>';
+                }
+            }
+            return $mm[0];
+        }, $hubBody);
+        $jumps = array_replace(array_intersect_key(array_flip(array_keys($jumpRules)), $jumps), $jumps);
+    }
+
     $pageTitle = $areaHubContent?->title
         ?: ($customMeta[$comboKey]['title']
             ?? ($areaConfig['prefecture'] . 'の' . ($hubConfig['nav_label'] ?? $hubConfig['label']) . '｜高所ロープ作業・見積り無料'));
@@ -164,6 +186,14 @@
 
         <!-- Hero -->
         <h1 class="text-2xl md:text-3xl font-bold text-gray-900 mb-8 leading-tight">{{ $areaConfig['prefecture'] }}の{{ $hubConfig['nav_label'] ?? $hubConfig['label'] }}を比較｜見積り無料</h1>
+        @if($compact)
+        <nav class="flex flex-wrap gap-2 mb-6" aria-label="ページ内の移動">
+            <a href="#companies" class="bg-white border border-gray-300 text-blue-600 text-sm font-bold px-3 py-2">業者一覧 ↓</a>
+            @foreach($jumps as $id => $label)
+            <a href="#{{ $id }}" class="bg-white border border-gray-300 text-blue-600 text-sm font-bold px-3 py-2">{{ $label }} ↓</a>
+            @endforeach
+        </nav>
+        @endif
 
     </div>
 
@@ -228,15 +258,16 @@
         </div>
     @endif
 
+    @php ob_start(); @endphp
     <!-- 業者一覧 -->
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="mt-10 mb-10">
             <div class="lg:grid lg:grid-cols-3 lg:gap-8 lg:items-start">
                 <div class="lg:col-span-2">
-                    <h2 class="text-xl font-bold text-gray-900 mb-4">{{ $areaConfig['prefecture'] }}の{{ $hubConfig['label'] }}業者一覧</h2>
+                    <h2 id="companies" style="scroll-margin-top:6rem" class="text-xl font-bold text-gray-900 mb-4">{{ $areaConfig['prefecture'] }}の{{ $hubConfig['label'] }}業者一覧</h2>
                     <div class="space-y-6">
                         @foreach($companies as $company)
-                            <x-company-card :company="$company" />
+                            <x-company-card :company="$company" :compact="$compact" />
                         @endforeach
                     </div>
                     @if($companies->hasPages())
@@ -287,8 +318,13 @@
         </div>
     </div>
 
+    @php $companyListHtml = ob_get_clean(); @endphp
+    @unless($compact)
+    {!! $companyListHtml !!}
+    @endunless
+
     @if(!empty($sections))
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 {{ $compact ? 'mt-10' : '' }}">
             <div class="lg:grid lg:grid-cols-3 lg:gap-8">
                 <div class="lg:col-span-2">
                     <div class="bg-white p-6 md:p-8 mb-10">
@@ -314,7 +350,7 @@
                     <div class="bg-white p-6 md:p-8 mb-10 hub-custom-content">
                         {{-- 管理画面(Filament)のAreaHubContentが優先。未登録の場合のみ従来のBladeファイルにフォールバックする --}}
                         @if($areaHubContent && $areaHubContent->content)
-                            {!! $areaHubContent->content_without_faq !!}
+                            {!! $hubBody !!}
                         @else
                             @include($customContentView)
                         @endif
@@ -322,6 +358,10 @@
                 </div>
             </div>
         </div>
+    @endif
+
+    @if($compact)
+    {!! $companyListHtml !!}
     @endif
 
     @if(!empty($mergedFaq))

@@ -1,4 +1,4 @@
-@props(['company', 'showDetailButton' => true])
+@props(['company', 'showDetailButton' => true, 'compact' => false])
 
 <div class="bg-white border border-gray-300 shadow-sm hover:shadow-md transition-all duration-300">
     <!-- Header Section -->
@@ -76,6 +76,7 @@
                             {{ $company->service_categories_display ?: 'お問い合わせください' }}
                         </span>
                     </div>
+                @unless($compact)
                     <div class="flex">
                         <span class="font-medium text-gray-700 w-20">評価・スコア</span>
                         <span class="text-gray-900 flex flex-wrap gap-2">
@@ -114,14 +115,15 @@
                             @endif
                         </span>
                     </div>
+                @endunless
                 </div>
             </div>
 
             <!-- Right Column - Company Image -->
             <div class="space-y-4">
-                <div class="bg-gray-100 h-40 flex items-center justify-center">
+                <div class="bg-gray-100 h-40 flex items-center justify-center" @if($compact) style="height:6rem" @endif>
                     @if($company->logo_url)
-                        <img src="{{ $company->logo_url }}" alt="{{ $company->name }}のロゴ" class="max-h-32 max-w-full object-contain">
+                        <img src="{{ $company->logo_url }}" alt="{{ $company->name }}のロゴ" class="max-h-32 max-w-full object-contain" @if($compact) style="max-height:4.5rem" @endif>
                     @else
                         <div class="text-center">
                             <svg class="w-16 h-16 text-gray-400 mx-auto mb-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -155,6 +157,10 @@
             @endif
             
             <!-- Fixed Company Tags List -->
+            @if($compact)
+            <details>
+                <summary class="text-sm text-blue-600 font-bold cursor-pointer py-2">対応内容をすべて見る</summary>
+            @endif
             <div class="flex flex-wrap gap-2 w-full">
                 @php
                     $tags = [
@@ -188,6 +194,9 @@
                     <span class="{{ $tagClass }}">{{ $tag['label'] }}</span>
                 @endforeach
             </div>
+            @if($compact)
+            </details>
+            @endif
         </div>
         @endif
 
