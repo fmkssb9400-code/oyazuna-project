@@ -3,7 +3,7 @@
 
     <!-- 人気ランキングから探すセクション -->
     <!-- 条件から探すセクション -->
-    <section id="ranking-section" style="margin-bottom: 100px;">
+    <section id="ranking-section" style="margin-bottom: 64px;">
       <div class="ranking-header-container flex items-center justify-center mb-8">
         <h2 class="heading-6 text-xl md:text-2xl font-bold">
           条件から探す
@@ -35,6 +35,8 @@
         @endforeach
       </div>
     </section>
+
+    @include('components.home-tips')
 
     <!-- サービスカテゴリーメニューセクションは、ホーム冒頭の「サービスから探す」と内容が
     重複するため非表示化（2026-09-15）。復活させる場合はgit履歴を参照。 -->
