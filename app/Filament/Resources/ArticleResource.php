@@ -316,7 +316,7 @@ class ArticleResource extends Resource
                     Tables\Actions\DeleteBulkAction::make(),
                 ]),
             ])
-            ->defaultSort('created_at', 'desc');
+            ->defaultSort('published_at', 'desc');
     }
 
     public static function getEloquentQuery(): Builder
