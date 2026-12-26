@@ -126,9 +126,8 @@
         @foreach($b['refs'] as $r)<a href="{{ url('/news/' . $r[1]) }}" class="text-blue-700 underline">{{ $r[0] }}</a>@if(!$loop->last) ・ @endif @endforeach
       </p>
 
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-3 md:gap-4 mt-6">
+      <div class="mt-6">
         <a href="{{ route('quote.create') }}" class="flex items-center justify-center bg-blue-600 hover:bg-blue-700 transition-colors !text-white !no-underline font-bold text-sm md:text-base py-4 px-4 text-center">無料で見積もりを依頼する</a>
-        <a href="{{ route('companies.index') }}" class="flex items-center justify-center bg-white border-2 border-blue-600 hover:bg-blue-50 transition-colors !text-blue-700 !no-underline font-bold text-sm md:text-base py-4 px-4 text-center">掲載企業を探す</a>
       </div>
     </article>
     @endforeach
