@@ -42,7 +42,9 @@
             <div class="p-4 md:p-8 pb-0">
                 <!-- Article Meta -->
                 <div class="mb-4">
-                    <time class="text-sm text-gray-500">{{ now()->format('Y年n月j日') }}更新</time>
+                    @if($page && $page->updated_at)
+                        <time class="text-sm text-gray-500" datetime="{{ $page->updated_at->timezone('Asia/Tokyo')->toDateString() }}">{{ $page->updated_at->timezone('Asia/Tokyo')->format('Y年n月j日') }}更新</time>
+                    @endif
                 </div>
 
                 <!-- Article Title -->
