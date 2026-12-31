@@ -19,6 +19,8 @@
     $__descParts[] = '料金・実績を比較して無料で一括見積もり依頼ができます。';
     $__companyDesc = implode('', $__descParts);
     $__companyDesc = mb_strlen($__companyDesc) > 155 ? mb_substr($__companyDesc, 0, 155) . '...' : $__companyDesc;
+    // テスト用の架空データ(海外の住所・電話番号)が残っているため、日本の住所がある場合だけ構造化データに出す
+    $__jpContact = (bool) preg_match('/[\p{Han}\p{Hiragana}\p{Katakana}]/u', (string) $company->address_text);
 @endphp
 @section('description', $__companyDesc)
 
@@ -32,8 +34,8 @@
             'sameAs' => $company->website_url ?: $company->official_url ?: null,
             'description' => $company->description ? (mb_strlen(strip_tags($company->description)) > 300 ? mb_substr(strip_tags($company->description), 0, 300) . '...' : strip_tags($company->description)) : null,
             'image' => $company->logo_url ?: null,
-            'telephone' => $company->phone ?: null,
-            'address' => $company->address_text ?: null,
+            'telephone' => $__jpContact ? ($company->phone ?: null) : null,
+            'address' => $__jpContact ? $company->address_text : null,
             'aggregateRating' => $company->reviews_count > 0 ? [
                 '@type' => 'AggregateRating',
                 'ratingValue' => round((float) $company->average_rating, 1),
